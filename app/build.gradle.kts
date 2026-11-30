@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -8,6 +7,7 @@ android {
     namespace = "com.apkinstaller.tv"
     compileSdk = 37
     compileSdkMinor = 1
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "com.apkinstaller.tv"
@@ -36,9 +36,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
+    // No kotlinOptions block: with AGP 9 built-in Kotlin the Kotlin JVM
+    // target follows compileOptions.targetCompatibility (17) above.
 
     // One APK per ABI, same naming as Zeph, so the TV split is easy to spot.
     splits {
