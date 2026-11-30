@@ -49,13 +49,9 @@ android {
             isUniversalApk = false
         }
     }
-    applicationVariants.all {
-        outputs.all {
-            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            val abi = output.getFilter(com.android.build.gradle.internal.api.BaseVariantOutputImpl.ABI)
-            output.outputFileName = "ApkInstaller-${defaultConfig.versionName}-${abi ?: "universal"}.apk"
-        }
-    }
+    // (No custom output-file naming: the AGP internal API for renaming
+    // outputs is fragile across AGP versions and broke the first CI run.
+    // Default names like app-armeabi-v7a-debug.apk are fine.)
 }
 
 dependencies {
