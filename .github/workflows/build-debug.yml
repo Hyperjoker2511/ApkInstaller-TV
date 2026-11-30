@@ -18,7 +18,9 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        # `sh gradlew` (not `./gradlew`): the wrapper script is pushed
+        # via the API without the execute bit, so invoke it through sh.
+        run: sh gradlew :app:assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
