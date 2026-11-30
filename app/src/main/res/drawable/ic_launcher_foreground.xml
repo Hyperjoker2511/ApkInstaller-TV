@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- A download arrow into a tray: the install action. -->
+    <path
+        android:fillColor="#FF27D9C0"
+        android:pathData="M54,20 L54,58 M38,44 L54,60 L70,44" />
+    <path
+        android:fillColor="#FF27D9C0"
+        android:pathData="M28,66 L28,82 Q28,88 34,88 L74,88 Q80,88 80,82 L80,66 L72,66 L72,80 L36,80 L36,66 Z" />
+</vector>
